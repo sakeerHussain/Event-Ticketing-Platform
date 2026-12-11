@@ -25,7 +25,7 @@ A phased plan for building the platform yourself with Claude Code. Each phase li
 
 **Agents:** planner (to agree on folder structure and conventions), docs-updater (README setup section).
 
-**Done when:** `docker compose up -d`, `./mvnw spring-boot:run` and `npm run dev` all work, and the landing page shows "API: ok".
+**Done when:** with local Postgres running, `./mvnw spring-boot:run` and `npm run dev` both work, and the landing page shows "API: ok".
 
 ## Phase 1: Accounts and roles
 **Build**

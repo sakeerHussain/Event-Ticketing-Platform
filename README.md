@@ -5,7 +5,7 @@ The roadmap is in [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md).
 
 ## Prerequisites
 - JDK 21
-- Node.js 22 or newer
+- Node.js 22.13+ or 24+
 - PostgreSQL 18, running locally on port 5432
 
 ## Run it locally
