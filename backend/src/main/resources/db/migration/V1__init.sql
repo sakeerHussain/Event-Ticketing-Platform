@@ -1,0 +1,1 @@
+-- Baseline migration. No tables yet: users arrive in V2 (Phase 1).
