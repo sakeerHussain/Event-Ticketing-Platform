@@ -28,6 +28,9 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 		HttpStatus status = HttpStatus.valueOf(statusCode.value());
 		String message = body instanceof ProblemDetail problem ? problem.getDetail() : status.getReasonPhrase();
 		String path = ((ServletWebRequest) request).getRequest().getRequestURI();
+		if (status.is5xxServerError()) {
+			log.error("Server error on {}", path, ex);
+		}
 		return new ResponseEntity<>(ApiError.of(status, message, path), headers, status);
 	}
 

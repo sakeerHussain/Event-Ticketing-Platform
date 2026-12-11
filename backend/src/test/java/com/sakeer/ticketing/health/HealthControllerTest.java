@@ -1,6 +1,7 @@
 package com.sakeer.ticketing.health;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -31,6 +32,18 @@ class HealthControllerTest {
 		mockMvc.perform(get("/api/anything"))
 			.andExpect(status().isUnauthorized())
 			.andExpect(jsonPath("$.status").value(401))
+			.andExpect(jsonPath("$.path").value("/api/anything"));
+	}
+
+	@Test
+	@WithMockUser
+	void forbiddenRequestUsesTheSharedErrorShape() throws Exception {
+		// A POST without a CSRF token is refused with 403
+		mockMvc.perform(post("/api/anything"))
+			.andExpect(status().isForbidden())
+			.andExpect(jsonPath("$.status").value(403))
+			.andExpect(jsonPath("$.error").value("Forbidden"))
+			.andExpect(jsonPath("$.message").value("Access denied"))
 			.andExpect(jsonPath("$.path").value("/api/anything"));
 	}
 
